@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071323">
+  <title>Countdown — Letters & Numbers</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Countdown home">
+        <span class="brand-mark" aria-hidden="true">C</span>
+        <span>COUNTDOWN</span>
+      </a>
+      <div class="topbar-actions">
+        <button class="music-toggle" type="button" id="music-toggle" aria-pressed="false" title="Play the real mechanical countdown clock sound">
+          <span aria-hidden="true">♪</span>
+          <span id="music-label">Music off</span>
+        </button>
+        <p class="topbar-note"><span class="live-indicator">LIVE</span> FROM THE COUNTDOWN STUDIO</p>
+      </div>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">THE LETTERS &amp; NUMBERS SHOW</p>
+      <h1>Your time starts <span>now.</span></h1>
+      <p>Take your place at the board. Choose a round, beat the clock, and find the winning answer.</p>
+    </section>
+
+    <section class="scoreboard" aria-label="Contestant scoreboard">
+      <div class="contestant">
+        <label class="sr-only" for="player-one-name">Player one name</label>
+        <input class="contestant-name" id="player-one-name" type="text" value="PLAYER 1" maxlength="18" aria-label="Player one name">
+        <div class="score-controls">
+          <button type="button" class="score-adjust" data-player="one" data-change="-1" aria-label="Subtract one point from player one">−1</button>
+          <output class="score" id="player-one-score" aria-live="polite">0</output>
+          <button type="button" class="score-adjust" data-player="one" data-change="1" aria-label="Add one point to player one">+1</button>
+        </div>
+      </div>
+
+      <div class="round-display">
+        <span>ROUND</span>
+        <strong id="round-number">1</strong>
+      </div>
+
+      <div class="contestant contestant-right">
+        <label class="sr-only" for="player-two-name">Player two name</label>
+        <input class="contestant-name" id="player-two-name" type="text" value="PLAYER 2" maxlength="18" aria-label="Player two name">
+        <div class="score-controls">
+          <button type="button" class="score-adjust" data-player="two" data-change="-1" aria-label="Subtract one point from player two">−1</button>
+          <output class="score" id="player-two-score" aria-live="polite">0</output>
+          <button type="button" class="score-adjust" data-player="two" data-change="1" aria-label="Add one point to player two">+1</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="game-tools">
+      <button class="text-button" type="button" id="next-round">Next round</button>
+      <button class="text-button" type="button" id="reset-game">Reset game</button>
+    </div>
+
+    <nav class="tabs" aria-label="Game round">
+      <button class="tab is-active" type="button" id="letters-tab" role="tab" aria-selected="true" aria-controls="letters-panel">
+        <span aria-hidden="true">Aa</span> Letters
+      </button>
+      <button class="tab" type="button" id="numbers-tab" role="tab" aria-selected="false" aria-controls="numbers-panel">
+        <span aria-hidden="true">＋</span> Numbers
+      </button>
+      <button class="tab" type="button" id="conundrum-tab" role="tab" aria-selected="false" aria-controls="conundrum-panel">
+        <span aria-hidden="true">?</span> Conundrum
+      </button>
+    </nav>
+
+    <section class="game-card" id="letters-panel" role="tabpanel" aria-labelledby="letters-tab">
+      <div class="round-heading">
+        <div>
+          <p class="eyebrow">LETTERS ROUND</p>
+          <h2>Make the longest word</h2>
+        </div>
+        <div class="timer" aria-live="polite">
+          <span class="timer-icon" aria-hidden="true">◷</span>
+          <span id="letters-timer">30</span><small>sec</small>
+        </div>
+      </div>
+
+      <div class="letter-board" id="letter-board" aria-label="Your nine letter tiles"></div>
+      <p class="board-hint">Choose nine letters: a mix of vowels and consonants.</p>
+
+      <div class="tile-controls" aria-label="Choose a letter">
+        <button class="pick-button vowel-button" type="button" data-kind="vowel">+ Vowel</button>
+        <button class="pick-button consonant-button" type="button" data-kind="consonant">+ Consonant</button>
+        <button class="text-button" type="button" id="clear-letters">Clear</button>
+      </div>
+
+      <div class="answer-row">
+        <label class="sr-only" for="word-answer">Your word</label>
+        <input id="word-answer" type="text" maxlength="9" autocomplete="off" placeholder="Type your best word…" aria-describedby="word-feedback">
+        <button class="primary-button" type="button" id="check-word">Check word</button>
+      </div>
+      <p class="feedback" id="word-feedback" aria-live="polite"></p>
+
+      <div class="round-actions">
+        <button class="outline-button" type="button" id="solve-letters">Find best word</button>
+        <button class="primary-button" type="button" id="start-letters">Start 30 sec</button>
+      </div>
+      <div class="solver-result" id="letters-result" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="game-card" id="numbers-panel" role="tabpanel" aria-labelledby="numbers-tab" hidden>
+      <div class="round-heading">
+        <div>
+          <p class="eyebrow">NUMBERS ROUND</p>
+          <h2>Reach the target</h2>
+        </div>
+        <div class="timer" aria-live="polite">
+          <span class="timer-icon" aria-hidden="true">◷</span>
+          <span id="numbers-timer">30</span><small>sec</small>
+        </div>
+      </div>
+
+      <div class="target-card">
+        <span>YOUR TARGET</span>
+        <strong id="target-number">---</strong>
+        <button class="outline-button" type="button" id="generate-target">Generate target</button>
+      </div>
+      <div class="number-board" id="number-board" aria-label="Your six numbers"></div>
+      <div class="number-controls">
+        <div class="number-picks" aria-label="Choose a number">
+          <button class="pick-button" type="button" data-number-kind="small">+ Small</button>
+          <button class="pick-button large-button" type="button" data-number-kind="large">+ Large</button>
+        </div>
+        <button class="text-button" type="button" id="clear-numbers">Clear</button>
+      </div>
+
+      <div class="round-actions number-actions">
+        <button class="outline-button" type="button" id="solve-numbers">Solve numbers</button>
+        <button class="primary-button" type="button" id="start-numbers">Start 30 sec</button>
+      </div>
+      <div class="solver-result" id="numbers-result" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="game-card" id="conundrum-panel" role="tabpanel" aria-labelledby="conundrum-tab" hidden>
+      <div class="round-heading">
+        <div>
+          <p class="eyebrow">CONUNDRUM ROUND</p>
+          <h2>Unscramble the word</h2>
+        </div>
+        <div class="timer" aria-live="polite">
+          <span class="timer-icon" aria-hidden="true">◷</span>
+          <span id="conundrum-timer">30</span><small>sec</small>
+        </div>
+      </div>
+
+      <div class="conundrum-board" id="conundrum-board" aria-label="Nine mixed letters"></div>
+      <p class="board-hint">Find the nine-letter word before the clock reaches zero.</p>
+
+      <div class="answer-row">
+        <label class="sr-only" for="conundrum-answer">Conundrum answer</label>
+        <input id="conundrum-answer" type="text" maxlength="9" autocomplete="off" placeholder="Type the nine-letter word…" aria-describedby="conundrum-feedback">
+        <button class="primary-button" type="button" id="check-conundrum">Check answer</button>
+      </div>
+      <p class="feedback" id="conundrum-feedback" aria-live="polite"></p>
+
+      <div class="round-actions">
+        <button class="outline-button" type="button" id="reveal-conundrum">Reveal answer</button>
+        <button class="primary-button" type="button" id="start-conundrum">Start 30 sec</button>
+      </div>
+      <div class="solver-result" id="conundrum-result" aria-live="polite" hidden></div>
+    </section>
+
+    <footer>
+      <span>From the Countdown studio — good luck!</span>
+      <span>9 letters · 6 numbers · Conundrum · 30 seconds</span>
+    </footer>
+  </main>
+</body>
+</html>
